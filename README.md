@@ -213,10 +213,12 @@ Initial targets:
 
 ## Status
 
-`mqttaudit` is in **early development**. This repository currently contains the
-project definition and roadmap; the first release is being built.
+`mqttaudit` is in **early development**. The repository currently contains the
+project definition, the CLI scaffold, domain models and the planned check
+catalogue; the scan engine is being built.
 
 - [x] Problem definition, scope and v0.1 interface
+- [x] Project scaffold: packaging, CLI skeleton (`scan`, `checks`), domain models, tests and CI
 - [ ] Core scan engine (passive checks `MQTT-001`–`005`, `008`)
 - [ ] Mosquitto configuration audit (`MQTT-007`)
 - [ ] Opt-in active checks (`MQTT-006`)

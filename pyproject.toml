@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mqttaudit"
+dynamic = ["version"]
+description = "Security audit and hardening for Mosquitto and MQTT brokers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Ulises Rabasa" }]
+keywords = ["mqtt", "mosquitto", "security", "audit", "iot", "home-assistant"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: System :: Networking",
+]
+dependencies = [
+  "paho-mqtt>=2.0,<3",
+  "rich>=13.0",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+mqttaudit = "mqttaudit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ulisesfsfs/mqttaudit"
+Repository = "https://github.com/ulisesfsfs/mqttaudit"
+Issues = "https://github.com/ulisesfsfs/mqttaudit/issues"
+Changelog = "https://github.com/ulisesfsfs/mqttaudit/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/mqttaudit/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mqttaudit"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["mqttaudit"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mqttaudit"]
