@@ -62,10 +62,10 @@ source = ["mqttaudit"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "tests"]
+src = ["src", "tests", "lab/devices"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["mqttaudit"]
+known-first-party = ["mqttaudit", "common"]

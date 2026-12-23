@@ -11,3 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial project scaffold: packaging, CLI skeleton (`scan`, `checks`), domain
   models, planned check catalogue, tests and CI workflow.
+- Simulated smart-home lab in `lab/`: insecure and hardened Mosquitto profiles
+  with simulated paho-mqtt devices (temperature sensor, door sensor, energy
+  meter, smart lock and dashboard panel).
+- Agent skills: `nuevo-check` (check conventions) and `lab-smarthome` (lab
+  operation and extension).

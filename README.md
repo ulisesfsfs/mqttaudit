@@ -225,7 +225,7 @@ catalogue; the scan engine is being built.
 - [ ] Terminal report + self-contained HTML report
 - [ ] JSON and SARIF output, CI exit codes
 - [ ] Docker image and PyPI release
-- [ ] Simulated smart-home lab (Docker Compose) for demos and tests
+- [x] Simulated smart-home lab (Docker Compose) for demos and tests
 - [ ] CI test matrix with intentionally misconfigured brokers
 - [ ] Home Assistant add-on with Ingress UI (v0.2)
 
@@ -242,13 +242,14 @@ catalogue; the scan engine is being built.
 No physical IoT hardware is required: the MQTT broker is the object under audit,
 and devices are just MQTT clients.
 
-A Docker Compose **simulated smart home** will provide:
+The simulated smart home lives in [`lab/`](lab/README.md). It provides:
 
-- Mosquitto as the broker;
+- Mosquitto as the broker, with intentionally insecure and hardened profiles;
 - simulated devices using `paho-mqtt` (temperature sensor, door sensor, smart
-  lock actuator, energy meter) and a dashboard subscriber;
-- an optional Home Assistant container connected to the broker for visual demos;
-- insecure and hardened broker profiles to show the before/after report.
+  lock actuator, energy meter) and a dashboard subscriber.
+
+An optional Home Assistant container for visual demos and the full broker
+configuration matrix are added as the checks land.
 
 Unit and integration tests run against a matrix of broker configurations:
 

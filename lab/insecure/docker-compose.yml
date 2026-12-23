@@ -1,0 +1,52 @@
+name: mqttaudit-lab-insecure
+
+x-device: &device
+  image: mqttaudit-lab-devices:local
+  build:
+    context: ../devices
+  restart: unless-stopped
+  depends_on:
+    - broker
+  environment: &base-env
+    MQTT_HOST: broker
+    MQTT_PORT: "1883"
+    PUBLISH_INTERVAL: "5"
+
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    container_name: mqttaudit-lab-insecure-broker
+    restart: unless-stopped
+    # Bound to localhost by default: this broker is anonymous and unencrypted.
+    ports:
+      - "${MQTT_BIND_ADDR:-127.0.0.1}:${MQTT_INSECURE_PORT:-1883}:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  sensor-temperature:
+    <<: *device
+    container_name: mqttaudit-lab-insecure-sensor-temperature
+    command: ["python", "temp_sensor.py"]
+
+  sensor-door:
+    <<: *device
+    container_name: mqttaudit-lab-insecure-sensor-door
+    command: ["python", "door_sensor.py"]
+    environment:
+      <<: *base-env
+      DOOR_INTERVAL: "20"
+
+  energy-meter:
+    <<: *device
+    container_name: mqttaudit-lab-insecure-energy-meter
+    command: ["python", "energy_meter.py"]
+
+  smart-lock:
+    <<: *device
+    container_name: mqttaudit-lab-insecure-smart-lock
+    command: ["python", "smart_lock.py"]
+
+  panel:
+    <<: *device
+    container_name: mqttaudit-lab-insecure-panel
+    command: ["python", "panel.py"]

@@ -1,0 +1,68 @@
+name: mqttaudit-lab-hardened
+
+x-device: &device
+  image: mqttaudit-lab-devices:local
+  build:
+    context: ../devices
+  restart: unless-stopped
+  depends_on:
+    - broker
+  environment: &base-env
+    MQTT_HOST: broker
+    MQTT_PORT: "1883"
+    PUBLISH_INTERVAL: "5"
+    # Demo-only password; matches the hashed entries in passwd.demo.
+    MQTT_PASSWORD: lab-demo
+
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    container_name: mqttaudit-lab-hardened-broker
+    restart: unless-stopped
+    ports:
+      - "${MQTT_BIND_ADDR:-127.0.0.1}:${MQTT_HARDENED_PORT:-1884}:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./acl:/mosquitto/config/acl:ro
+      - ./passwd.demo:/mosquitto/config/passwd:ro
+
+  sensor-temperature:
+    <<: *device
+    container_name: mqttaudit-lab-hardened-sensor-temperature
+    command: ["python", "temp_sensor.py"]
+    environment:
+      <<: *base-env
+      MQTT_USERNAME: sensor-temp
+
+  sensor-door:
+    <<: *device
+    container_name: mqttaudit-lab-hardened-sensor-door
+    command: ["python", "door_sensor.py"]
+    environment:
+      <<: *base-env
+      MQTT_USERNAME: sensor-door
+      DOOR_INTERVAL: "20"
+
+  energy-meter:
+    <<: *device
+    container_name: mqttaudit-lab-hardened-energy-meter
+    command: ["python", "energy_meter.py"]
+    environment:
+      <<: *base-env
+      MQTT_USERNAME: meter-energy
+
+  smart-lock:
+    <<: *device
+    container_name: mqttaudit-lab-hardened-smart-lock
+    command: ["python", "smart_lock.py"]
+    environment:
+      <<: *base-env
+      MQTT_USERNAME: actuator-lock
+
+  panel:
+    <<: *device
+    container_name: mqttaudit-lab-hardened-panel
+    command: ["python", "panel.py"]
+    environment:
+      <<: *base-env
+      MQTT_USERNAME: panel

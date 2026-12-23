@@ -1,0 +1,23 @@
+# Least-privilege ACL for the hardened lab profile (demo only).
+
+user sensor-temp
+topic write home/living/temperature
+
+user sensor-door
+topic write home/hall/door
+
+user meter-energy
+topic write home/energy/meter
+
+user actuator-lock
+topic readwrite home/lock/state
+topic read home/lock/set
+
+# The dashboard can read device state and only send lock commands.
+user panel
+topic read home/#
+topic write home/lock/set
+
+# Read-only identity intended for future mqttaudit scans.
+user auditor
+topic read home/#
